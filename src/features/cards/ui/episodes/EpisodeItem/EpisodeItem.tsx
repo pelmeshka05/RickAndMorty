@@ -6,13 +6,15 @@ import Typography from '@mui/material/Typography';
 
 type Props = {
   episode: Episode;
+  
 };
 
 export const EpisodeItem = ({ episode }: Props) => {
   return (
     <Card
       sx={{
-        height: '100%',        
+        height: '100%',
+        minHeight: 180,
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',

@@ -1,0 +1,72 @@
+.locationPage {
+  width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: #333;
+}
+@media (max-width: 768px) {
+  .locationPage {
+    padding: 1rem;
+  }
+}
+
+.backButton {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  color: black;
+}
+
+.locationName {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.locationMeta {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.residentsTitle {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.residentsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+ 
+}
+
+.card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+}
+
+.cardInfo {
+  padding: 0.5rem;
+}
+
+.name {
+  font-weight: bold;
+}
+
+.species {
+  font-size: 0.9rem;
+  color: gray;
+}

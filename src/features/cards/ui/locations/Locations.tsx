@@ -1,23 +1,21 @@
-import Box from '@mui/material/Box';
-import Grid from '@mui/material/Grid';
 import { SearchByName } from '../../../../common/components/SearchByName/SearchByName';
-import Paper from '@mui/material/Paper';
 import { LocationItem } from './LocationItem/LocationItem';
 import logoLocation from '../../../../common/images/logoLocatios.png';
-import { ChangeEvent, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useGetLocationsQuery } from '../../api/characterApi';
-import TextField from '@mui/material/TextField';
-import MenuItem from '@mui/material/MenuItem';
 import { Dimension, LocationType } from '../../../../common/enums/enums';
+import { Grid, Box, Pagination } from '@mui/material';
+import { Filters } from '../../../../common/components/Filters/Filters';
+import { ButtonWithoutButton } from '../../../../common/components/ButtonWithoutButton/ButtonWithoutButton';
 
 export const Locations = () => {
-  const [search, setSearch] = useState('');
-  const [type, setType] = useState<LocationType | ''>('');
-  const [dimension, setDimension] = useState<Dimension | ''>('');
-  const [searchParams, _setSearchParams] = useSearchParams();
-
+  const [searchParams, setSearchParams] = useSearchParams();
+  const dimension =
+    (searchParams.get('dimension') as Dimension) || Dimension.All;
+  const type = (searchParams.get('type') as LocationType) || LocationType.All;
   const page = Number(searchParams.get('page')) || 1;
+  const currentPage = Number(searchParams.get('page') || '1');
+  const search = (searchParams.get('search') as string) || '';
 
   const { data: locations } = useGetLocationsQuery({
     page,
@@ -28,96 +26,66 @@ export const Locations = () => {
 
   const normalize = (str: string) =>
     str
-      .toLowerCase()
-      .replace(/[^\w]/gi, '')
-      .trim();
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-zа-яё0-9]/gi, '')
+      .toLowerCase();
 
   const filteredLocations = locations?.results.filter((location) =>
     normalize(location.name).includes(normalize(search)),
   );
 
-  const handleFilterChange = <T extends string>(
-    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
-    setter: React.Dispatch<React.SetStateAction<T>>,
-  ) => {
-    setter(e.target.value as T);
-  };
-
   return (
-    <>
-      <Box display="flex" gap={5} flexDirection={'column'} marginTop={'50px'}>
-        <div>
-          <img src={logoLocation} alt="logo" />
-        </div>
-        <Grid container spacing={2}>
-          <Grid item xs={12} sm={6}>
-            <SearchByName
-              value={search}
-              setterName={setSearch}
-              placeholder={'Filter by name'}
-            />
-          </Grid>
+    <Box display="flex" gap={5} flexDirection={'column'} marginTop={'50px'}>
+      <div>
+        <img src={logoLocation} alt="logo" />
+      </div>
+      <Grid container spacing={2}>
+        <Grid item xs={12} sm={6}>
+          <SearchByName placeholder={'Filter by name'} />
+        </Grid>
+        <Filters
+          label="Type"
+          value={type}
+          paramKey="type"
+          setSearchParams={setSearchParams}
+          options={Object.entries(LocationType).map(([key, value]) => ({
+            label: key,
+            value: value,
+          }))}
+        />
 
-          <Grid item xs={12} sm={6} md={3}>
-            <TextField
-              fullWidth
-              select
-              label="Type"
-              variant="outlined"
-              SelectProps={{
-                MenuProps: {
-                  PaperProps: {
-                    sx: {
-                      maxHeight: 200,
-                    },
-                  },
-                },
-              }}
-              value={type}
-              onChange={(e) => handleFilterChange(e, setType)}
-            >
-              <MenuItem value={''}>All</MenuItem>
-              {Object.values(LocationType).map((el) => (
-                <MenuItem value={el}>{el}</MenuItem>
-              ))}
-            </TextField>
+        <Filters
+          label="Dimension"
+          value={dimension}
+          paramKey="dimension"
+          setSearchParams={setSearchParams}
+          options={Object.entries(Dimension).map(([key, value]) => ({
+            label: key,
+            value: value,
+          }))}
+        />
+      </Grid>
+      <Grid container spacing={2}>
+        {filteredLocations?.map((location) => (
+          <Grid item xs={12} sm={6} md={3} key={location.id}>
+            <ButtonWithoutButton url={`/location/${location.id}`}>
+              <LocationItem location={location} />
+            </ButtonWithoutButton>
           </Grid>
-          {/*  есть ли смысл мапить MenuItem? or TextField with MenuItem? Grid? Либо вынести их вообще в другую компоненту Filters? */}
-          <Grid item xs={12} sm={6} md={3}>
-            <TextField
-              fullWidth
-              select
-              label="Dimension"
-              SelectProps={{
-                MenuProps: {
-                  PaperProps: {
-                    sx: {
-                      maxHeight: 200,
-                    },
-                  },
-                },
-              }}
-              variant="outlined"
-              value={dimension}
-              onChange={(e) => handleFilterChange(e, setDimension)}
-            >
-              <MenuItem value={''}>All</MenuItem>
-              {Object.values(Dimension).map((el) => (
-                <MenuItem value={el}>{el}</MenuItem>
-              ))}
-            </TextField>
-          </Grid>
-        </Grid>
-        <Grid container spacing={2}>
-          {filteredLocations?.map((location) => (
-            <Grid item xs={12} sm={6} md={3} key={location.id}>
-              <Paper sx={{ padding: 1, height: 160 }}>
-                <LocationItem location={location} />
-              </Paper>
-            </Grid>
-          ))}
-        </Grid>
-      </Box>
-    </>
+        ))}
+      </Grid>
+      <div style={{ display: 'flex', justifyContent: 'center' }}>
+        <Pagination
+          count={locations?.info.pages}
+          page={currentPage}
+          onChange={(_event, value) => {
+            searchParams.set('page', value.toString());
+            setSearchParams(searchParams);
+          }}
+          size="large"
+        />
+      </div>
+    </Box>
   );
 };

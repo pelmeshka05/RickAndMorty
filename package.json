@@ -25,6 +25,7 @@
     "react-router": "^7.5.3",
     "react-router-dom": "^7.5.3",
     "styled-components": "^6.1.17",
+    "use-debounce": "^10.0.5",
     "zod": "^3.24.3"
   },
   "devDependencies": {

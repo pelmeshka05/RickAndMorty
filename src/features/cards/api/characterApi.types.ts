@@ -15,7 +15,7 @@ export const CharacterSchema = z.object({
   origin: CharacterLocaionSchema, 
   location:CharacterLocaionSchema,
   image: z.string().url(),
-  episode: z.array(z.string().url()),
+  episode: z.array(z.string()),
   url: z.string().url(),
   created: z.string().datetime(),
 });
@@ -26,8 +26,8 @@ export type Character = z.infer<typeof CharacterSchema>;
 
 export const InfoSchema = z.object({
   count: z.number(),
-  pages: z.number(),
   next: z.string().url().nullable(),
+  pages: z.number(),
   prev: z.string().url().nullable(),
 });
 

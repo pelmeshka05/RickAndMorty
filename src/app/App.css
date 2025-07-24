@@ -1,7 +1,6 @@
 #root {
-  max-width: 1280px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 0;
   text-align: center;
 }
 
@@ -33,24 +32,33 @@
   }
 }
 
-.card {
-  padding: 2em;
+.MuiPaginationItem-root:focus,
+.MuiPaginationItem-root.Mui-focusVisible {
+  outline: none !important;
+  box- .card {
+    padding: 2em;
+  }
 }
 
 .side-arrow {
   position: fixed;
-  display: flex;     
+  display: flex;
   align-items: center;
-  justify-content: center; 
+  justify-content: center;
   top: 50%;
   transform: translateY(-50%);
   z-index: 999;
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: rgb(190, 185, 185);
   padding: 12px;
   border-radius: 65%;
-  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
   cursor: pointer;
   transition: background-color 0.3s;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .side-arrow:hover {

@@ -1,0 +1,63 @@
+.episodePage {
+  padding: 2rem;
+  font-family: sans-serif;
+}
+
+.backButton {
+  background: none;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  color: black;
+}
+
+.episodeName {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.episodeMeta {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.castTitle {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.castGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+}
+
+.cardInfo {
+  padding: 0.5rem;
+}
+
+.name {
+  font-weight: bold;
+}
+
+.species {
+  font-size: 0.9rem;
+  color: gray;
+}

@@ -9,12 +9,11 @@ type Props = {
 };
 
 export const CharacterItem = ({ character }: Props) => {
-  
   return (
     <Card sx={{ maxWidth: 300, boxShadow: 3 }}>
       <CardMedia
         component="img"
-        height="200"
+        height="250"
         image={character.image}
         alt={character.name}
       />
