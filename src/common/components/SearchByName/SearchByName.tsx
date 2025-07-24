@@ -6,14 +6,7 @@ import { useSearchParams } from 'react-router';
 import { useDebounce } from 'use-debounce';
 
 type Props = {
-  // value: string;
   placeholder: string;
-  // setterEpisode?: any;
-  // debouncedValue: string;
-  // setSearchParams: (
-  //   nextInit: URLSearchParams | ((prev: URLSearchParams) => URLSearchParams),
-  // ) => void;
-  // setInputValue: any;
 };
 
 export const SearchByName = ({ placeholder }: Props) => {
@@ -24,33 +17,23 @@ export const SearchByName = ({ placeholder }: Props) => {
 
   const [debouncedValue] = useDebounce(inputValue, 500);
 
-  // useEffect(() => {
-  //   setSearchParams((prev) => {
-  //     const newParams = new URLSearchParams(prev);
-  //     if (inputValue) {
-  //       newParams.set('search', debouncedValue);
-  //     } else {
-  //       newParams.delete('search');
-  //     }
-
-  //     newParams.set('page', '1');
-  //     return newParams;
-  //   });
-  // }, [debouncedValue]);
   useEffect(() => {
-  setSearchParams((prev) => {
-    const newParams = new URLSearchParams(prev.toString());
+    setSearchParams((prev) => {
+      const newParams = new URLSearchParams(prev.toString());
+      const currentSearch = newParams.get('search') || '';
 
-    if (debouncedValue) {
-      newParams.set('search', debouncedValue);
-    } else {
-      newParams.delete('search');
-    }
+      if (debouncedValue) {
+        newParams.set('search', debouncedValue);
+      } else {
+        newParams.delete('search');
+      }
 
-    newParams.set('page', '1'); // сброс страницы при новом поиске
-    return newParams;
-  });
-}, [debouncedValue]);
+      if (currentSearch !== debouncedValue) {
+        newParams.set('page', '1');
+      }
+      return newParams;
+    });
+  }, [debouncedValue]);
 
   return (
     <>

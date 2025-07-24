@@ -15,23 +15,22 @@ export const characterApi = baseApi.injectEndpoints({
     getCharacters: build.query<
       CharactersResponse,
       {
-        search: string;
-        species: Species;
-        gender: Gender;
-        status: Status;
-        page: number;
+        search?: string;
+        species?: Species;
+        gender?: Gender;
+        status?: Status;
+        page?: string;
       }
     >({
-      query: ({ search, species, gender, status, page }) => {
+      query: (paramsObject) => {
         const params = new URLSearchParams();
 
-        params.set('page', page.toString());
-        if (search) params.set('name', search);
-        if (species) params.set('species', species);
-        if (status) params.set('status', status);
-        if (gender) params.set('gender', gender);
+        if (paramsObject.page) params.set('page', paramsObject.page);
+        if (paramsObject.search) params.set('name', paramsObject.search);
+        if (paramsObject.species) params.set('species', paramsObject.species);
+        if (paramsObject.status) params.set('status', paramsObject.status);
+        if (paramsObject.gender) params.set('gender', paramsObject.gender);
 
-    
         return `character?${params.toString()}`;
       },
     }),

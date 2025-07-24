@@ -35,20 +35,7 @@ export const Filters = ({
 }: Props) => {
   const handleFilterChange = (e: ChangeEvent<HTMLInputElement>) => {
     const selectedValue = e.target.value;
-
-    // setSearchParams((prev) => {
-    //   const newParams = new URLSearchParams(prev);
-
-    //   if (selectedValue && selectedValue !== 'all') {
-    //     newParams.set(paramKey, selectedValue);
-    //   } else {
-    //     newParams.delete(paramKey);
-    //   }
-
-    //   newParams.set('page', '1'); // сброс страницы
-
-    //   return newParams;
-    // });
+    
     setSearchParams((prev) => {
       const newParams = new URLSearchParams(prev.toString());
 
@@ -58,14 +45,14 @@ export const Filters = ({
         newParams.delete(paramKey);
       }
 
-      newParams.set('page', '1'); // сброс страницы при смене фильтра
+      newParams.set('page', '1'); 
 
       return newParams;
     });
   };
 
   return (
-    <Grid item xs={12} sm={6} md={3}>
+    <Grid item xs={12} sm={6} md={2.5}>
       <TextField
         fullWidth
         select

@@ -2,6 +2,7 @@ import { AppBar, Box, Toolbar } from '@mui/material';
 import logo from '../../images/logo.png';
 import { Path } from '../../routing/Routing';
 import { ButtonWithoutButton } from '../ButtonWithoutButton/ButtonWithoutButton';
+import { NavigationLink } from './NavigationLink/NavigationLink';
 
 export const Header = () => {
   return (
@@ -23,15 +24,9 @@ export const Header = () => {
 
         {/* Навигация */}
         <Box display="flex" gap={4}>
-          <ButtonWithoutButton url={Path.Characters}>
-            <h3 style={{fontWeight: 500, textTransform: "uppercase"}}>Characters</h3>
-          </ButtonWithoutButton>
-          <ButtonWithoutButton url={Path.Locations}>
-            <h3 style={{fontWeight: 500, textTransform: "uppercase"}}>Locations</h3>
-          </ButtonWithoutButton>
-          <ButtonWithoutButton url={Path.Episodes}>
-            <h3 style={{fontWeight: 500, textTransform: "uppercase"}}>Episodes</h3>
-          </ButtonWithoutButton>
+          <NavigationLink url={Path.Characters} title={'Characters'} />
+          <NavigationLink url={Path.Locations} title={'Locations'} />
+          <NavigationLink url={Path.Episodes} title={'Episodes'} />
         </Box>
       </Toolbar>
     </AppBar>

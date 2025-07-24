@@ -8,6 +8,8 @@ import logo from '../../../../common/images/logo.png';
 import { SearchByName } from '../../../../common/components/SearchByName/SearchByName';
 import { Filters } from '../../../../common/components/Filters/Filters';
 import { ButtonWithoutButton } from '../../../../common/components/ButtonWithoutButton/ButtonWithoutButton';
+import { PaginationButton } from '../../../../common/components/PaginationButton/PaginationButton';
+import { ResetFiltersButton } from '../../../../common/components/ResetFiltersButton/ResetFiltersButton';
 
 export const Characters = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -16,8 +18,7 @@ export const Characters = () => {
   const species = (searchParams.get('species') as Species) || Species.All;
   const gender = (searchParams.get('gender') as Gender) || Gender.All;
   const status = (searchParams.get('status') as Status) || Status.All;
-
-  const page = Number(searchParams.get('page')) || 1;
+  const page = searchParams.get('page') || '1';
   const currentPage = Number(searchParams.get('page') || '1');
 
   const paramsString = searchParams.toString();
@@ -42,13 +43,36 @@ export const Characters = () => {
   );
 
   return (
-    <>
-      <Box display="flex" gap={5} flexDirection={'column'} marginTop={'50px'}>
+    <div style={{ position: 'relative' }}>
+      <PaginationButton
+        direction={'PREV'}
+        hasPrevPage={Boolean(characters?.info.prev)}
+      />
+
+      <PaginationButton
+        direction={'NEXT'}
+        hasNextPage={Boolean(characters?.info.next)}
+      />
+
+      <Box
+        display="flex"
+        gap={5}
+        flexDirection={'column'}
+        marginTop={'50px'}
+        paddingLeft="80px"
+        paddingRight="80px"
+      >
         <div>
           <img src={logo} alt="logo" />
         </div>
 
-        <Grid container spacing={2}>
+        <Grid
+          container
+          spacing={2}
+          alignItems="center"
+          direction="row"
+          justifyContent="space-between"
+        >
           <Grid item xs={12} sm={6} md={3}>
             <SearchByName placeholder="Filter by name..." />
           </Grid>
@@ -85,11 +109,15 @@ export const Characters = () => {
               value: value,
             }))}
           />
+
+          <ResetFiltersButton />
         </Grid>
         <Grid container spacing={2} marginTop={2}>
           {filteredItems?.map((character) => (
             <Grid item xs={12} sm={6} md={3} key={character.id}>
-              <ButtonWithoutButton url={`/character/${character.id}${paramsString ? `?${paramsString}` : ''}`}>
+              <ButtonWithoutButton
+                url={`/character/${character.id}${paramsString ? `?${paramsString}` : ''}`}
+              >
                 <CharacterItem character={character} />
               </ButtonWithoutButton>
             </Grid>
@@ -115,6 +143,6 @@ export const Characters = () => {
           />
         </div>
       </Box>
-    </>
+    </div>
   );
 };

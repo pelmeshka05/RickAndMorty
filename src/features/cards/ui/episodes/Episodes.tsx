@@ -7,6 +7,8 @@ import { useSearchParams } from 'react-router';
 import { SearchByName } from '../../../../common/components/SearchByName/SearchByName';
 import { ButtonWithoutButton } from '../../../../common/components/ButtonWithoutButton/ButtonWithoutButton';
 import { Pagination } from '@mui/material';
+import { ResetFiltersButton } from '../../../../common/components/ResetFiltersButton/ResetFiltersButton';
+import { PaginationButton } from '../../../../common/components/PaginationButton/PaginationButton';
 
 export const Episodes = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -29,18 +31,32 @@ export const Episodes = () => {
   );
 
   return (
-    <>
-      <Box display="flex" gap={5} flexDirection={'column'} marginTop={'50px'}>
+    <div style={{position: "relative"}}>
+     
+              <PaginationButton
+                direction={'PREV'}
+                hasPrevPage={Boolean(episodes?.info.prev)}
+              />
+          
+              <PaginationButton
+                direction={'NEXT'}
+                hasNextPage={Boolean(episodes?.info.next)}
+              />
+            
+      <Box display="flex" gap={5} flexDirection={'column'} marginTop={'50px'} paddingLeft="80px"
+        paddingRight="80px">
         <div>
           <img src={logoEpisode} alt="logo" />
         </div>
-        <Grid container spacing={2}>
-          <Grid item xs={12}>
+        <Grid container spacing={2} alignItems="center">
+          <Grid item xs={11}>
             <SearchByName
               placeholder={'Filter by name or episode (ex. Rick or S01E02)'}
             />
           </Grid>
-
+          <ResetFiltersButton />
+        </Grid>
+        <Grid container spacing={2}>
           {filteredItems?.map((episode) => (
             <Grid item xs={12} sm={6} md={3} key={episode.id}>
               <ButtonWithoutButton url={`/episode/${episode.id}`}>
@@ -61,6 +77,6 @@ export const Episodes = () => {
           />
         </div>
       </Box>
-    </>
+    </div>
   );
 };
